@@ -1,0 +1,15 @@
+﻿@model NDD.Models.Entidade
+
+<div class="container mt-4">
+    <div class="alert alert-danger shadow">
+        <h4><i class="bi bi-exclamation-triangle"></i> Atenção</h4>
+        <p>Tem certeza que deseja excluir a entidade <strong>@Model.RazaoSocial</strong>?</p>
+        <p>Esta ação não poderá ser desfeita no sistema de NDD.</p>
+        <hr>
+        <form asp-action="ConfirmarExclusao" method="post">
+            <input type="hidden" asp-for="Id" />
+            <button type="submit" class="btn btn-danger">Excluir</button>
+            <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>

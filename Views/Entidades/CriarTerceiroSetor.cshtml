@@ -1,0 +1,49 @@
+﻿@model NDD.Models.TerceiroSetor
+
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h4>Cadastro de Terceiro Setor - NDD</h4>
+        </div>
+        <div class="card-body">
+            <form asp-action="CriarTerceiroSetor">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="RazaoSocial" class="form-label"></label>
+                        <input asp-for="RazaoSocial" class="form-control" />
+                        <span asp-validation-for="RazaoSocial" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Cnpj" class="form-label"></label>
+                        <input asp-for="Cnpj" class="form-control" />
+                        <span asp-validation-for="Cnpj" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-12 mb-3">
+                        <label asp-for="NomeEntidadeSocial" class="form-label"></label>
+                        <input asp-for="NomeEntidadeSocial" class="form-control" />
+                        <span asp-validation-for="NomeEntidadeSocial" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-12 mt-3">
+                        <button type="submit" class="btn btn-success">
+                            Cadastrar Entidade
+                        </button>
+                        <a asp-action="Index" class="btn btn-secondary ms-2">
+                            Voltar
+                        </a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

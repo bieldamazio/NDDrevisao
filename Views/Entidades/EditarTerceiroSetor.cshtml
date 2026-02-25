@@ -1,0 +1,41 @@
+﻿@model NDD.Models.TerceiroSetor
+
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h4>Editar Terceiro Setor - NDD</h4>
+        </div>
+
+        <div class="card-body">
+            <form asp-action="EditarTerceiroSetor" method="post">
+
+                <input type="hidden" asp-for="Id" />
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="RazaoSocial" class="form-label"></label>
+                        <input asp-for="RazaoSocial" class="form-control" />
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Cnpj" class="form-label"></label>
+                        <input asp-for="Cnpj" class="form-control" />
+                    </div>
+
+                    <div class="col-md-12 mb-3">
+                        <label asp-for="NomeEntidadeSocial" class="form-label"></label>
+                        <input asp-for="NomeEntidadeSocial" class="form-control" />
+                    </div>
+
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Salvar Alterações
+                </button>
+                <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+
+            </form>
+        </div>
+    </div>
+</div>

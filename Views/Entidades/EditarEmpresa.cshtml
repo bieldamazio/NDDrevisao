@@ -1,0 +1,46 @@
+﻿@model NDD.Models.Empresa
+
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h4>Editar Empresa - NDD</h4>
+        </div>
+
+        <div class="card-body">
+            <form asp-action="EditarEmpresa" method="post">
+
+                <input type="hidden" asp-for="Id" />
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="RazaoSocial" class="form-label"></label>
+                        <input asp-for="RazaoSocial" class="form-control" />
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Cnpj" class="form-label"></label>
+                        <input asp-for="Cnpj" class="form-control" />
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Iss" class="form-label"></label>
+                        <input asp-for="Iss" class="form-control" type="number" step="0.01" />
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="RamoAtuacao" class="form-label"></label>
+                        <input asp-for="RamoAtuacao" class="form-control" />
+                    </div>
+
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Salvar Alterações
+                </button>
+                <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+
+            </form>
+        </div>
+    </div>
+</div>

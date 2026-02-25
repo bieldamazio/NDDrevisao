@@ -1,0 +1,98 @@
+﻿@model (IEnumerable<NDD.Models.DocumentoTemporario> Temporarios, IEnumerable<NDD.Models.DocumentoDefinitivo> Definitivos)
+
+<div class="container mt-4">
+    <div class="card shadow mb-4">
+        <div class="card-header bg-primary text-white">
+            <h4>Lista de Documentos Temporários - NDD</h4>
+        </div>
+
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Nome</th>
+                            <th>Tipo</th>
+                            <th>Responsável</th>
+                            <th>Data</th>
+                            <th>Tempo (meses)</th>
+                            <th class="text-center">Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var doc in Model.Temporarios)
+                        {
+                            <tr>
+                                <td>@doc.NomeArquivo</td>
+                                <td>@doc.TipoDocumento</td>
+                                <td>@doc.Responsavel</td>
+                                <td>@doc.DataCriacao.ToShortDateString()</td>
+                                <td>@doc.TempoArmazenamentoMeses</td>
+                                <td class="text-center">
+                                    <a asp-action="EditarDocumentoTemp"
+                                       asp-route-id="@doc.Id"
+                                       class="btn btn-sm btn-warning me-1">
+                                        Editar
+                                    </a>
+                                    <a asp-action="DeletarDocumento"
+                                       asp-route-id="@doc.Id"
+                                       class="btn btn-sm btn-danger">
+                                        Deletar
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h4>Lista de Documentos Definitivos - NDD</h4>
+        </div>
+
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Nome</th>
+                            <th>Tipo</th>
+                            <th>Responsável</th>
+                            <th>Data</th>
+                            <th>Tipo Arquivo</th>
+                            <th class="text-center">Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var doc in Model.Definitivos)
+                        {
+                            <tr>
+                                <td>@doc.NomeArquivo</td>
+                                <td>@doc.TipoDocumento</td>
+                                <td>@doc.Responsavel</td>
+                                <td>@doc.DataCriacao.ToShortDateString()</td>
+                                <td>@doc.TipoArquivo</td>
+                                <td class="text-center">
+                                    <a asp-action="EditarDocumentoDef"
+                                       asp-route-id="@doc.Id"
+                                       class="btn btn-sm btn-warning me-1">
+                                        Editar
+                                    </a>
+                                    <a asp-action="DeletarDocumento"
+                                       asp-route-id="@doc.Id"
+                                       class="btn btn-sm btn-danger">
+                                        Deletar
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</div>

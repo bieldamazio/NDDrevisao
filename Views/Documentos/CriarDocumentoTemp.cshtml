@@ -1,0 +1,50 @@
+﻿@model NDD.Models.DocumentoTemporario
+
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h4>Cadastro de Documentos Temporários - NDD</h4>
+        </div>
+        <div class="card-body">
+            <form asp-action="CriarDocumentoTemp">
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="NomeArquivo" class="form-label"></label>
+                        <input asp-for="NomeArquivo" class="form-control" />
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Path" class="form-label"></label>
+                        <input asp-for="Path" class="form-control" />
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="DataCriacao" class="form-label"></label>
+                        <input asp-for="DataCriacao" class="form-control" type="date" />
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="TipoDocumento" class="form-label"></label>
+                        <input asp-for="TipoDocumento" class="form-control" />
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Responsavel" class="form-label"></label>
+                        <input asp-for="Responsavel" class="form-control" />
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="TempoArmazenamentoMeses" class="form-label"></label>
+                        <input asp-for="TempoArmazenamentoMeses" class="form-control" type="number" />
+                    </div>
+
+                    <button type="submit" class="btn btn-success">
+                        Cadastrar Documento
+                    </button>
+
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

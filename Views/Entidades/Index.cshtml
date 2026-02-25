@@ -1,0 +1,91 @@
+﻿@model (IEnumerable<NDD.Models.Empresa> Empresas, IEnumerable<NDD.Models.TerceiroSetor> TerceirosSetor)
+
+<div class="container mt-4">
+    <div class="card shadow mb-4">
+        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+            <h4>Lista de Empresas - NDD</h4>
+        </div>
+
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Razão Social</th>
+                            <th>CNPJ</th>
+                            <th>ISS</th>
+                            <th>Ramo de Atuação</th>
+                            <th class="text-center">Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var empresa in Model.Empresas)
+                        {
+                            <tr>
+                                <td>@empresa.RazaoSocial</td>
+                                <td>@empresa.Cnpj</td>
+                                <td>@empresa.Iss.ToString("P2")</td>
+                                <td>@empresa.RamoAtuacao</td>
+                                <td class="text-center">
+                                    <a asp-action="EditarEmpresa"
+                                       asp-route-id="@empresa.Id"
+                                       class="btn btn-sm btn-warning me-1">
+                                        Editar
+                                    </a>
+                                    <a asp-action="DeletarEntidade"
+                                       asp-route-id="@empresa.Id"
+                                       class="btn btn-sm btn-danger">
+                                        Deletar
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+            <h4>Lista de Terceiro Setor - NDD</h4>
+        </div>
+
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Razão Social</th>
+                            <th>CNPJ</th>
+                            <th>Nome da Entidade Social</th>
+                            <th class="text-center">Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var terceiro in Model.TerceirosSetor)
+                        {
+                            <tr>
+                                <td>@terceiro.RazaoSocial</td>
+                                <td>@terceiro.Cnpj</td>
+                                <td>@terceiro.NomeEntidadeSocial</td>
+                                <td class="text-center">
+                                    <a asp-action="EditarTerceiroSetor"
+                                       asp-route-id="@terceiro.Id"
+                                       class="btn btn-sm btn-warning me-1">
+                                        Editar
+                                    </a>
+                                    <a asp-action="DeletarEntidade"
+                                       asp-route-id="@terceiro.Id"
+                                       class="btn btn-sm btn-danger">
+                                        Deletar
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
